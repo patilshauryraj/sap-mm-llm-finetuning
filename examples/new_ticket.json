@@ -1,0 +1,13 @@
+{
+  "Ticket ID": "NEW-001",
+  "SAP Product & Version": "SAP S/4HANA 2021",
+  "Problem Title": "Cannot post goods receipt: account determination error",
+  "Detailed Description": "While posting a goods receipt for a purchase order in MIGO the system stops with an account determination error for the GR/IR clearing account. The material uses a valuation class that does not seem to have an account assigned for this movement type.",
+  "Error Message / Code": "",
+  "Pre-Conditions": [
+    "Purchase order exists and is released",
+    "Material is extended to the plant and valuated",
+    "User has authorization to post goods receipts"
+  ],
+  "User Role": "Warehouse Executive"
+}

@@ -1,0 +1,1646 @@
+{
+  "groups": {
+    "test": {
+      "base": {
+        "tickets": [
+          {
+            "ticket_id": "MM-004",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": true,
+            "schema_valid": true,
+            "schema_errors": [],
+            "truncated_at_max_tokens": false,
+            "predicted": {
+              "sap_module": "MM",
+              "issue_level": "L2",
+              "priority": "Medium",
+              "primary_tcode": "MM",
+              "related_tcodes": [
+                "MM",
+                "MM01",
+                "MM02"
+              ]
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "High",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "MM03",
+                "MM60",
+                "MMBE",
+                "MB1A",
+                "MB1B",
+                "MB1C",
+                "MB52",
+                "OMJJ",
+                "SE16N",
+                "SU53"
+              ]
+            },
+            "correct": {
+              "sap_module": true,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [
+                "MM",
+                "MM01",
+                "MM02"
+              ],
+              "missed": [
+                "MB1A",
+                "MB1B",
+                "MB1C",
+                "MB52",
+                "MIGO",
+                "MM03",
+                "MM60",
+                "MMBE",
+                "OMJJ",
+                "SE16N",
+                "SU53"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.1071,
+                "keyword_recall": 0.122,
+                "item_coverage": 0.0,
+                "score": 0.0764
+              },
+              "resolution": {
+                "rouge_l": 0.0916,
+                "keyword_recall": 0.0866,
+                "item_coverage": 0.1471,
+                "score": 0.1084
+              },
+              "verification": {
+                "rouge_l": 0.1333,
+                "keyword_recall": 0.1,
+                "item_coverage": 0.0,
+                "score": 0.0778
+              },
+              "escalation": {
+                "rouge_l": 0.1667,
+                "keyword_recall": 0.12,
+                "item_coverage": 0.2,
+                "score": 0.1622
+              },
+              "category": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "status": {
+                "rouge_l": 0.6667,
+                "keyword_recall": 0.5,
+                "item_coverage": 1.0,
+                "score": 0.7222
+              }
+            },
+            "components": {
+              "classification": 0.3333,
+              "tcodes": 0.0,
+              "root_cause": 0.0764,
+              "resolution": 0.1084,
+              "supporting": 0.2405
+            },
+            "overall": 0.1517,
+            "verdict": "Incorrect",
+            "notes": [
+              "JSON only recoverable from surrounding text/markdown fences.",
+              "issue_level: predicted 'L2', expected 'L1'",
+              "priority: predicted 'Medium', expected 'High'",
+              "primary_tcode: predicted 'MM', expected 'MIGO'",
+              "T-codes not in reference: ['MM', 'MM01', 'MM02']",
+              "Reference T-codes missed: 11 (['MB1A', 'MB1B', 'MB1C', 'MB52', 'MIGO', 'MM03'])",
+              "Weak text match: root_cause (0.08), resolution (0.11), verification (0.08), escalation (0.16)"
+            ]
+          },
+          {
+            "ticket_id": "MM-005",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": true,
+            "schema_valid": true,
+            "schema_errors": [],
+            "truncated_at_max_tokens": false,
+            "predicted": {
+              "sap_module": "MM",
+              "issue_level": "L2",
+              "priority": "Medium",
+              "primary_tcode": "MB1A",
+              "related_tcodes": [
+                "MIGO",
+                "MB1A"
+              ]
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "High",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "MMBE",
+                "MB52",
+                "MB51",
+                "MB1A",
+                "MB1B",
+                "MB5B",
+                "MD04",
+                "ME2M",
+                "CO27",
+                "VL02N",
+                "SU53",
+                "SE16N"
+              ]
+            },
+            "correct": {
+              "sap_module": true,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 1.0,
+              "recall": 0.1538,
+              "f1": 0.2667,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [],
+              "missed": [
+                "CO27",
+                "MB1B",
+                "MB51",
+                "MB52",
+                "MB5B",
+                "MD04",
+                "ME2M",
+                "MMBE",
+                "SE16N",
+                "SU53",
+                "VL02N"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.1538,
+                "keyword_recall": 0.2,
+                "item_coverage": 0.0,
+                "score": 0.1179
+              },
+              "resolution": {
+                "rouge_l": 0.0875,
+                "keyword_recall": 0.0956,
+                "item_coverage": 0.0541,
+                "score": 0.0791
+              },
+              "verification": {
+                "rouge_l": 0.1127,
+                "keyword_recall": 0.0938,
+                "item_coverage": 0.0,
+                "score": 0.0688
+              },
+              "escalation": {
+                "rouge_l": 0.0833,
+                "keyword_recall": 0.0339,
+                "item_coverage": 0.0,
+                "score": 0.0391
+              },
+              "category": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "status": {
+                "rouge_l": 0.4286,
+                "keyword_recall": 0.25,
+                "item_coverage": 1.0,
+                "score": 0.5595
+              }
+            },
+            "components": {
+              "classification": 0.3333,
+              "tcodes": 0.2667,
+              "root_cause": 0.1179,
+              "resolution": 0.0791,
+              "supporting": 0.1668
+            },
+            "overall": 0.1928,
+            "verdict": "Incorrect",
+            "notes": [
+              "JSON only recoverable from surrounding text/markdown fences.",
+              "issue_level: predicted 'L2', expected 'L1'",
+              "priority: predicted 'Medium', expected 'High'",
+              "primary_tcode: predicted 'MB1A', expected 'MIGO'",
+              "Reference T-codes missed: 11 (['CO27', 'MB1B', 'MB51', 'MB52', 'MB5B', 'MD04'])",
+              "Weak text match: root_cause (0.12), resolution (0.08), verification (0.07), escalation (0.04)"
+            ]
+          }
+        ],
+        "summary": {
+          "n_tickets": 2,
+          "format": {
+            "json_parse_rate_strict": 0.0,
+            "json_parse_rate_lenient": 1.0,
+            "schema_compliance_rate": 1.0,
+            "schema_issue_counts": {}
+          },
+          "classification": {
+            "sap_module": {
+              "accuracy": 1.0,
+              "precision_macro": 1.0,
+              "recall_macro": 1.0,
+              "f1_macro": 1.0,
+              "gold_classes": [
+                "MM"
+              ]
+            },
+            "issue_level": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "L1"
+              ]
+            },
+            "priority": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "High"
+              ]
+            }
+          },
+          "tcodes": {
+            "primary_tcode_accuracy": 0.0,
+            "precision_mean": 0.5,
+            "recall_mean": 0.0769,
+            "f1_mean": 0.1333,
+            "recall_on_codes_not_mentioned_in_input": 0.0
+          },
+          "text": {
+            "root_cause": {
+              "rouge_l": 0.1305,
+              "keyword_recall": 0.161,
+              "item_coverage": 0.0,
+              "score": 0.0972
+            },
+            "resolution": {
+              "rouge_l": 0.0895,
+              "keyword_recall": 0.0911,
+              "item_coverage": 0.1006,
+              "score": 0.0938
+            },
+            "verification": {
+              "rouge_l": 0.123,
+              "keyword_recall": 0.0969,
+              "item_coverage": 0.0,
+              "score": 0.0733
+            },
+            "escalation": {
+              "rouge_l": 0.125,
+              "keyword_recall": 0.0769,
+              "item_coverage": 0.1,
+              "score": 0.1007
+            },
+            "category": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "status": {
+              "rouge_l": 0.5476,
+              "keyword_recall": 0.375,
+              "item_coverage": 1.0,
+              "score": 0.6408
+            }
+          },
+          "overall_score_mean": 0.1723,
+          "verdicts": {
+            "Incorrect": 2
+          }
+        }
+      },
+      "finetuned": {
+        "tickets": [
+          {
+            "ticket_id": "MM-004",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": false,
+            "schema_valid": false,
+            "schema_errors": [
+              {
+                "field": "<root>",
+                "kind": "invalid",
+                "message": "no JSON object"
+              }
+            ],
+            "truncated_at_max_tokens": true,
+            "predicted": {
+              "sap_module": "<invalid>",
+              "issue_level": "<invalid>",
+              "priority": "<invalid>",
+              "primary_tcode": "<invalid>",
+              "related_tcodes": []
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "High",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "MM03",
+                "MM60",
+                "MMBE",
+                "MB1A",
+                "MB1B",
+                "MB1C",
+                "MB52",
+                "OMJJ",
+                "SE16N",
+                "SU53"
+              ]
+            },
+            "correct": {
+              "sap_module": false,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [],
+              "missed": [
+                "MB1A",
+                "MB1B",
+                "MB1C",
+                "MB52",
+                "MIGO",
+                "MM03",
+                "MM60",
+                "MMBE",
+                "OMJJ",
+                "SE16N",
+                "SU53"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "resolution": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "verification": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "escalation": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "category": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "status": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              }
+            },
+            "components": {
+              "classification": 0.0,
+              "tcodes": 0.0,
+              "root_cause": 0.0,
+              "resolution": 0.0,
+              "supporting": 0.0
+            },
+            "overall": 0.0,
+            "verdict": "Incorrect",
+            "notes": [
+              "Reply is not parseable JSON (hit max_new_tokens: output was cut off)."
+            ]
+          },
+          {
+            "ticket_id": "MM-005",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": false,
+            "schema_valid": false,
+            "schema_errors": [
+              {
+                "field": "<root>",
+                "kind": "invalid",
+                "message": "no JSON object"
+              }
+            ],
+            "truncated_at_max_tokens": true,
+            "predicted": {
+              "sap_module": "<invalid>",
+              "issue_level": "<invalid>",
+              "priority": "<invalid>",
+              "primary_tcode": "<invalid>",
+              "related_tcodes": []
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "High",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "MMBE",
+                "MB52",
+                "MB51",
+                "MB1A",
+                "MB1B",
+                "MB5B",
+                "MD04",
+                "ME2M",
+                "CO27",
+                "VL02N",
+                "SU53",
+                "SE16N"
+              ]
+            },
+            "correct": {
+              "sap_module": false,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [],
+              "missed": [
+                "CO27",
+                "MB1A",
+                "MB1B",
+                "MB51",
+                "MB52",
+                "MB5B",
+                "MD04",
+                "ME2M",
+                "MIGO",
+                "MMBE",
+                "SE16N",
+                "SU53",
+                "VL02N"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "resolution": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "verification": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "escalation": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "category": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "status": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              }
+            },
+            "components": {
+              "classification": 0.0,
+              "tcodes": 0.0,
+              "root_cause": 0.0,
+              "resolution": 0.0,
+              "supporting": 0.0
+            },
+            "overall": 0.0,
+            "verdict": "Incorrect",
+            "notes": [
+              "Reply is not parseable JSON (hit max_new_tokens: output was cut off)."
+            ]
+          }
+        ],
+        "summary": {
+          "n_tickets": 2,
+          "format": {
+            "json_parse_rate_strict": 0.0,
+            "json_parse_rate_lenient": 0.0,
+            "schema_compliance_rate": 0.0,
+            "schema_issue_counts": {
+              "invalid:<root>": 2
+            }
+          },
+          "classification": {
+            "sap_module": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "MM"
+              ]
+            },
+            "issue_level": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "L1"
+              ]
+            },
+            "priority": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "High"
+              ]
+            }
+          },
+          "tcodes": {
+            "primary_tcode_accuracy": 0.0,
+            "precision_mean": 0.0,
+            "recall_mean": 0.0,
+            "f1_mean": 0.0,
+            "recall_on_codes_not_mentioned_in_input": 0.0
+          },
+          "text": {
+            "root_cause": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "resolution": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "verification": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "escalation": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "category": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "status": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            }
+          },
+          "overall_score_mean": 0.0,
+          "verdicts": {
+            "Incorrect": 2
+          }
+        }
+      }
+    },
+    "train_check": {
+      "base": {
+        "tickets": [
+          {
+            "ticket_id": "MM-009",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": true,
+            "schema_valid": true,
+            "schema_errors": [],
+            "truncated_at_max_tokens": false,
+            "predicted": {
+              "sap_module": "MM",
+              "issue_level": "L2",
+              "priority": "Medium",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "MIGO",
+                "MM",
+                "MMI"
+              ]
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "Medium",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "MB1A",
+                "MB1B",
+                "MB1C",
+                "MMBE",
+                "OMB2",
+                "OX09",
+                "MM02",
+                "SE16N",
+                "SU53",
+                "SPRO"
+              ]
+            },
+            "correct": {
+              "sap_module": true,
+              "issue_level": false,
+              "priority": true,
+              "primary_tcode": true
+            },
+            "tcode": {
+              "precision": 0.3333,
+              "recall": 0.0909,
+              "f1": 0.1429,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [
+                "MM",
+                "MMI"
+              ],
+              "missed": [
+                "MB1A",
+                "MB1B",
+                "MB1C",
+                "MM02",
+                "MMBE",
+                "OMB2",
+                "OX09",
+                "SE16N",
+                "SPRO",
+                "SU53"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.1458,
+                "keyword_recall": 0.2414,
+                "item_coverage": 0.1667,
+                "score": 0.1846
+              },
+              "resolution": {
+                "rouge_l": 0.1195,
+                "keyword_recall": 0.1215,
+                "item_coverage": 0.2222,
+                "score": 0.1544
+              },
+              "verification": {
+                "rouge_l": 0.087,
+                "keyword_recall": 0.0938,
+                "item_coverage": 0.0,
+                "score": 0.0602
+              },
+              "escalation": {
+                "rouge_l": 0.0482,
+                "keyword_recall": 0.0465,
+                "item_coverage": 0.0,
+                "score": 0.0316
+              },
+              "category": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "status": {
+                "rouge_l": 0.5,
+                "keyword_recall": 0.2857,
+                "item_coverage": 1.0,
+                "score": 0.5952
+              }
+            },
+            "components": {
+              "classification": 0.6667,
+              "tcodes": 0.1429,
+              "root_cause": 0.1846,
+              "resolution": 0.1544,
+              "supporting": 0.1717
+            },
+            "overall": 0.2641,
+            "verdict": "Incorrect",
+            "notes": [
+              "JSON only recoverable from surrounding text/markdown fences.",
+              "issue_level: predicted 'L2', expected 'L1'",
+              "T-codes not in reference: ['MM', 'MMI']",
+              "Reference T-codes missed: 10 (['MB1A', 'MB1B', 'MB1C', 'MM02', 'MMBE', 'OMB2'])",
+              "Weak text match: root_cause (0.18), resolution (0.15), verification (0.06), escalation (0.03)"
+            ]
+          },
+          {
+            "ticket_id": "MM-008",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": true,
+            "schema_valid": true,
+            "schema_errors": [],
+            "truncated_at_max_tokens": false,
+            "predicted": {
+              "sap_module": "MM",
+              "issue_level": "L2",
+              "priority": "Medium",
+              "primary_tcode": "MM",
+              "related_tcodes": [
+                "MM",
+                "MM01",
+                "MM02"
+              ]
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "High",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "ME23N",
+                "ME2M",
+                "MB51",
+                "MRBR",
+                "ME21N",
+                "ME22N",
+                "MIR4",
+                "SE16N",
+                "SU53"
+              ]
+            },
+            "correct": {
+              "sap_module": true,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [
+                "MM",
+                "MM01",
+                "MM02"
+              ],
+              "missed": [
+                "MB51",
+                "ME21N",
+                "ME22N",
+                "ME23N",
+                "ME2M",
+                "MIGO",
+                "MIR4",
+                "MRBR",
+                "SE16N",
+                "SU53"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.0328,
+                "keyword_recall": 0.02,
+                "item_coverage": 0.0,
+                "score": 0.0176
+              },
+              "resolution": {
+                "rouge_l": 0.0397,
+                "keyword_recall": 0.0594,
+                "item_coverage": 0.0323,
+                "score": 0.0438
+              },
+              "verification": {
+                "rouge_l": 0.1389,
+                "keyword_recall": 0.1176,
+                "item_coverage": 0.0,
+                "score": 0.0855
+              },
+              "escalation": {
+                "rouge_l": 0.0606,
+                "keyword_recall": 0.0377,
+                "item_coverage": 0.0,
+                "score": 0.0328
+              },
+              "category": {
+                "rouge_l": 0.2857,
+                "keyword_recall": 0.2,
+                "item_coverage": 0.0,
+                "score": 0.1619
+              },
+              "status": {
+                "rouge_l": 0.4615,
+                "keyword_recall": 0.25,
+                "item_coverage": 1.0,
+                "score": 0.5705
+              }
+            },
+            "components": {
+              "classification": 0.3333,
+              "tcodes": 0.0,
+              "root_cause": 0.0176,
+              "resolution": 0.0438,
+              "supporting": 0.2127
+            },
+            "overall": 0.1215,
+            "verdict": "Incorrect",
+            "notes": [
+              "JSON only recoverable from surrounding text/markdown fences.",
+              "issue_level: predicted 'L2', expected 'L1'",
+              "priority: predicted 'Medium', expected 'High'",
+              "primary_tcode: predicted 'MM', expected 'MIGO'",
+              "T-codes not in reference: ['MM', 'MM01', 'MM02']",
+              "Reference T-codes missed: 10 (['MB51', 'ME21N', 'ME22N', 'ME23N', 'ME2M', 'MIGO'])",
+              "Weak text match: root_cause (0.02), resolution (0.04), verification (0.09), escalation (0.03)"
+            ]
+          },
+          {
+            "ticket_id": "MM-003",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": true,
+            "schema_valid": true,
+            "schema_errors": [],
+            "truncated_at_max_tokens": false,
+            "predicted": {
+              "sap_module": "MM",
+              "issue_level": "L2",
+              "priority": "Medium",
+              "primary_tcode": "MM02",
+              "related_tcodes": [
+                "ME053"
+              ]
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "High",
+              "primary_tcode": "ME51N",
+              "related_tcodes": [
+                "ME51N",
+                "ME21N",
+                "MIGO",
+                "MB21"
+              ]
+            },
+            "correct": {
+              "sap_module": true,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [
+                "ME053",
+                "MM02"
+              ],
+              "missed": [
+                "MB21",
+                "ME21N",
+                "ME51N",
+                "MIGO"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.3846,
+                "keyword_recall": 0.5,
+                "item_coverage": 0.0,
+                "score": 0.2949
+              },
+              "resolution": {
+                "rouge_l": 0.137,
+                "keyword_recall": 0.127,
+                "item_coverage": 0.12,
+                "score": 0.128
+              },
+              "verification": {
+                "rouge_l": 0.2326,
+                "keyword_recall": 0.2353,
+                "item_coverage": 0.0,
+                "score": 0.156
+              },
+              "escalation": {
+                "rouge_l": 0.1364,
+                "keyword_recall": 0.1429,
+                "item_coverage": 0.0,
+                "score": 0.0931
+              },
+              "category": {
+                "rouge_l": 0.25,
+                "keyword_recall": 0.1667,
+                "item_coverage": 0.0,
+                "score": 0.1389
+              },
+              "status": {
+                "rouge_l": 0.6667,
+                "keyword_recall": 0.5,
+                "item_coverage": 1.0,
+                "score": 0.7222
+              }
+            },
+            "components": {
+              "classification": 0.3333,
+              "tcodes": 0.0,
+              "root_cause": 0.2949,
+              "resolution": 0.128,
+              "supporting": 0.2775
+            },
+            "overall": 0.2068,
+            "verdict": "Incorrect",
+            "notes": [
+              "JSON only recoverable from surrounding text/markdown fences.",
+              "issue_level: predicted 'L2', expected 'L1'",
+              "priority: predicted 'Medium', expected 'High'",
+              "primary_tcode: predicted 'MM02', expected 'ME51N'",
+              "T-codes not in reference: ['ME053', 'MM02']",
+              "Reference T-codes missed: 4 (['MB21', 'ME21N', 'ME51N', 'MIGO'])",
+              "Weak text match: root_cause (0.29), resolution (0.13), verification (0.16), escalation (0.09)"
+            ]
+          }
+        ],
+        "summary": {
+          "n_tickets": 3,
+          "format": {
+            "json_parse_rate_strict": 0.0,
+            "json_parse_rate_lenient": 1.0,
+            "schema_compliance_rate": 1.0,
+            "schema_issue_counts": {}
+          },
+          "classification": {
+            "sap_module": {
+              "accuracy": 1.0,
+              "precision_macro": 1.0,
+              "recall_macro": 1.0,
+              "f1_macro": 1.0,
+              "gold_classes": [
+                "MM"
+              ]
+            },
+            "issue_level": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "L1"
+              ]
+            },
+            "priority": {
+              "accuracy": 0.3333,
+              "precision_macro": 0.1667,
+              "recall_macro": 0.5,
+              "f1_macro": 0.25,
+              "gold_classes": [
+                "High",
+                "Medium"
+              ]
+            }
+          },
+          "tcodes": {
+            "primary_tcode_accuracy": 0.3333,
+            "precision_mean": 0.1111,
+            "recall_mean": 0.0303,
+            "f1_mean": 0.0476,
+            "recall_on_codes_not_mentioned_in_input": 0.0
+          },
+          "text": {
+            "root_cause": {
+              "rouge_l": 0.1877,
+              "keyword_recall": 0.2538,
+              "item_coverage": 0.0556,
+              "score": 0.1657
+            },
+            "resolution": {
+              "rouge_l": 0.0987,
+              "keyword_recall": 0.1026,
+              "item_coverage": 0.1248,
+              "score": 0.1087
+            },
+            "verification": {
+              "rouge_l": 0.1528,
+              "keyword_recall": 0.1489,
+              "item_coverage": 0.0,
+              "score": 0.1006
+            },
+            "escalation": {
+              "rouge_l": 0.0817,
+              "keyword_recall": 0.0757,
+              "item_coverage": 0.0,
+              "score": 0.0525
+            },
+            "category": {
+              "rouge_l": 0.1786,
+              "keyword_recall": 0.1222,
+              "item_coverage": 0.0,
+              "score": 0.1003
+            },
+            "status": {
+              "rouge_l": 0.5427,
+              "keyword_recall": 0.3452,
+              "item_coverage": 1.0,
+              "score": 0.6293
+            }
+          },
+          "overall_score_mean": 0.1975,
+          "verdicts": {
+            "Incorrect": 3
+          }
+        }
+      },
+      "finetuned": {
+        "tickets": [
+          {
+            "ticket_id": "MM-009",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": false,
+            "schema_valid": false,
+            "schema_errors": [
+              {
+                "field": "<root>",
+                "kind": "invalid",
+                "message": "no JSON object"
+              }
+            ],
+            "truncated_at_max_tokens": true,
+            "predicted": {
+              "sap_module": "<invalid>",
+              "issue_level": "<invalid>",
+              "priority": "<invalid>",
+              "primary_tcode": "<invalid>",
+              "related_tcodes": []
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "Medium",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "MB1A",
+                "MB1B",
+                "MB1C",
+                "MMBE",
+                "OMB2",
+                "OX09",
+                "MM02",
+                "SE16N",
+                "SU53",
+                "SPRO"
+              ]
+            },
+            "correct": {
+              "sap_module": false,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [],
+              "missed": [
+                "MB1A",
+                "MB1B",
+                "MB1C",
+                "MIGO",
+                "MM02",
+                "MMBE",
+                "OMB2",
+                "OX09",
+                "SE16N",
+                "SPRO",
+                "SU53"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "resolution": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "verification": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "escalation": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "category": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "status": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              }
+            },
+            "components": {
+              "classification": 0.0,
+              "tcodes": 0.0,
+              "root_cause": 0.0,
+              "resolution": 0.0,
+              "supporting": 0.0
+            },
+            "overall": 0.0,
+            "verdict": "Incorrect",
+            "notes": [
+              "Reply is not parseable JSON (hit max_new_tokens: output was cut off)."
+            ]
+          },
+          {
+            "ticket_id": "MM-008",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": false,
+            "schema_valid": false,
+            "schema_errors": [
+              {
+                "field": "<root>",
+                "kind": "invalid",
+                "message": "no JSON object"
+              }
+            ],
+            "truncated_at_max_tokens": true,
+            "predicted": {
+              "sap_module": "<invalid>",
+              "issue_level": "<invalid>",
+              "priority": "<invalid>",
+              "primary_tcode": "<invalid>",
+              "related_tcodes": []
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "High",
+              "primary_tcode": "MIGO",
+              "related_tcodes": [
+                "ME23N",
+                "ME2M",
+                "MB51",
+                "MRBR",
+                "ME21N",
+                "ME22N",
+                "MIR4",
+                "SE16N",
+                "SU53"
+              ]
+            },
+            "correct": {
+              "sap_module": false,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [],
+              "missed": [
+                "MB51",
+                "ME21N",
+                "ME22N",
+                "ME23N",
+                "ME2M",
+                "MIGO",
+                "MIR4",
+                "MRBR",
+                "SE16N",
+                "SU53"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "resolution": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "verification": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "escalation": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "category": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "status": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              }
+            },
+            "components": {
+              "classification": 0.0,
+              "tcodes": 0.0,
+              "root_cause": 0.0,
+              "resolution": 0.0,
+              "supporting": 0.0
+            },
+            "overall": 0.0,
+            "verdict": "Incorrect",
+            "notes": [
+              "Reply is not parseable JSON (hit max_new_tokens: output was cut off)."
+            ]
+          },
+          {
+            "ticket_id": "MM-003",
+            "json_parsed_strict": false,
+            "json_parsed_lenient": false,
+            "schema_valid": false,
+            "schema_errors": [
+              {
+                "field": "<root>",
+                "kind": "invalid",
+                "message": "no JSON object"
+              }
+            ],
+            "truncated_at_max_tokens": true,
+            "predicted": {
+              "sap_module": "<invalid>",
+              "issue_level": "<invalid>",
+              "priority": "<invalid>",
+              "primary_tcode": "<invalid>",
+              "related_tcodes": []
+            },
+            "gold": {
+              "sap_module": "MM",
+              "issue_level": "L1",
+              "priority": "High",
+              "primary_tcode": "ME51N",
+              "related_tcodes": [
+                "ME51N",
+                "ME21N",
+                "MIGO",
+                "MB21"
+              ]
+            },
+            "correct": {
+              "sap_module": false,
+              "issue_level": false,
+              "priority": false,
+              "primary_tcode": false
+            },
+            "tcode": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "recall_on_codes_not_mentioned_in_input": 0.0,
+              "hallucinated": [],
+              "missed": [
+                "MB21",
+                "ME21N",
+                "ME51N",
+                "MIGO"
+              ]
+            },
+            "sections": {
+              "root_cause": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "resolution": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "verification": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "escalation": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "category": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              },
+              "status": {
+                "rouge_l": 0.0,
+                "keyword_recall": 0.0,
+                "item_coverage": 0.0,
+                "score": 0.0
+              }
+            },
+            "components": {
+              "classification": 0.0,
+              "tcodes": 0.0,
+              "root_cause": 0.0,
+              "resolution": 0.0,
+              "supporting": 0.0
+            },
+            "overall": 0.0,
+            "verdict": "Incorrect",
+            "notes": [
+              "Reply is not parseable JSON (hit max_new_tokens: output was cut off)."
+            ]
+          }
+        ],
+        "summary": {
+          "n_tickets": 3,
+          "format": {
+            "json_parse_rate_strict": 0.0,
+            "json_parse_rate_lenient": 0.0,
+            "schema_compliance_rate": 0.0,
+            "schema_issue_counts": {
+              "invalid:<root>": 3
+            }
+          },
+          "classification": {
+            "sap_module": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "MM"
+              ]
+            },
+            "issue_level": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "L1"
+              ]
+            },
+            "priority": {
+              "accuracy": 0.0,
+              "precision_macro": 0.0,
+              "recall_macro": 0.0,
+              "f1_macro": 0.0,
+              "gold_classes": [
+                "High",
+                "Medium"
+              ]
+            }
+          },
+          "tcodes": {
+            "primary_tcode_accuracy": 0.0,
+            "precision_mean": 0.0,
+            "recall_mean": 0.0,
+            "f1_mean": 0.0,
+            "recall_on_codes_not_mentioned_in_input": 0.0
+          },
+          "text": {
+            "root_cause": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "resolution": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "verification": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "escalation": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "category": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            },
+            "status": {
+              "rouge_l": 0.0,
+              "keyword_recall": 0.0,
+              "item_coverage": 0.0,
+              "score": 0.0
+            }
+          },
+          "overall_score_mean": 0.0,
+          "verdicts": {
+            "Incorrect": 3
+          }
+        }
+      }
+    }
+  },
+  "majority_baseline": {
+    "sap_module": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "gold_classes": [
+        "MM"
+      ],
+      "always_predicts": "MM"
+    },
+    "issue_level": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "gold_classes": [
+        "L1"
+      ],
+      "always_predicts": "L1"
+    },
+    "priority": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "gold_classes": [
+        "High"
+      ],
+      "always_predicts": "High"
+    }
+  },
+  "meta": {
+    "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "gpu": "Tesla T4",
+    "seed": 42,
+    "created_utc": "2026-12-24T15:39:52+00:00",
+    "ticket_ids": {
+      "train": [
+        "MM-009",
+        "MM-008",
+        "MM-003",
+        "MM-006",
+        "MM-001",
+        "MM-002"
+      ],
+      "val": [
+        "MM-007"
+      ],
+      "test": [
+        "MM-004",
+        "MM-005"
+      ]
+    },
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "float16"
+    },
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "bias": "none",
+      "task_type": "CAUSAL_LM",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "training": {
+      "num_train_epochs": 8,
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 2,
+      "learning_rate": 0.0002,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.0,
+      "max_grad_norm": 1.0,
+      "fp16": true,
+      "bf16": false,
+      "gradient_checkpointing": true,
+      "optim": "paged_adamw_8bit",
+      "logging_steps": 1,
+      "eval_strategy": "epoch",
+      "save_strategy": "no",
+      "max_length": null,
+      "max_length_used": 2048,
+      "train_minutes": 1.3,
+      "final_train_loss": 1.3596,
+      "trainable_params": 18464768,
+      "total_params": 1562179072
+    },
+    "generation": {
+      "do_sample": false,
+      "repetition_penalty": 1.0,
+      "max_new_tokens": 1800,
+      "batch_size": 2
+    },
+    "library_versions": {
+      "transformers": "4.56.2",
+      "trl": "0.22.2",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "bitsandbytes": "0.51.0",
+      "torch": "2.14.1+cu130"
+    },
+    "note": "Raw generations only. Scores come from src/evaluate.py."
+  }
+}

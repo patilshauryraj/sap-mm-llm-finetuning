@@ -1,0 +1,382 @@
+{
+  "source": {
+    "file": "data/raw/SAP tickets sample dataset.xlsx",
+    "sheet": "MM",
+    "rows": 9
+  },
+  "seed": 42,
+  "input_fields": [
+    "Ticket ID",
+    "SAP Product & Version",
+    "Problem Title",
+    "Detailed Description",
+    "Error Message / Code",
+    "Pre-Conditions",
+    "User Role"
+  ],
+  "output_fields": [
+    "sap_module",
+    "issue_level",
+    "priority",
+    "probable_root_causes",
+    "primary_tcode",
+    "related_tcodes",
+    "resolution_category",
+    "resolution_steps",
+    "verification_steps",
+    "escalation_trigger",
+    "resolution_status"
+  ],
+  "excluded_columns": {
+    "Verified By": "reviewer metadata, only known after resolution",
+    "Frequency": "analytics metadata, not part of an incoming ticket",
+    "Resolve Time (mins)": "known only after resolution; also mixed formats ('30 MIN' vs 55)",
+    "Additional Notes": "free-text advice that restates the resolution (would leak targets)"
+  },
+  "cleaning_log": [
+    "Loaded sheet 'MM': 9 rows x 38 columns",
+    "Dropping 11 trailing non-breaking-space columns ('\\xa0', '\\xa0.1', ... '\\xa0.10'): Excel formatting artefacts whose cells hold only '\\xa0', no content",
+    "Dropping 'SAP OSS Notes / KB': 100% NaN, carries no signal (and nothing to learn from)",
+    "Excluding 'Verified By' from both input and output: reviewer metadata, only known after resolution",
+    "Excluding 'Frequency' from both input and output: analytics metadata, not part of an incoming ticket",
+    "Excluding 'Resolve Time (mins)' from both input and output: known only after resolution; also mixed formats ('30 MIN' vs 55)",
+    "Excluding 'Additional Notes' from both input and output: free-text advice that restates the resolution (would leak targets)",
+    "MM-001: 'Resolution 5' is NaN -> skipped (ticket has fewer alternative fixes)",
+    "MM-002: 'Resolution 5' is NaN -> skipped (ticket has fewer alternative fixes)",
+    "MM-003: 'Primary T-Code' lists several codes ['ME51N', 'ME21N']; keeping ME51N as primary and moving ['ME21N'] to related_tcodes",
+    "Normalisation 'leading_trailing_space_stripped[SAP Module]': 9 cell(s) changed",
+    "Normalisation 'leading_trailing_space_stripped[Problem Title]': 3 cell(s) changed",
+    "Normalisation 'repeated_spaces_collapsed[Escalation Trigger]': 1 cell(s) changed",
+    "Normalisation 'whitespace_normalised_input_cells': 7 cell(s) changed",
+    "Normalisation 'sap_module_whitespace_trimmed': 9 cell(s) changed",
+    "Normalisation 'repeated_spaces_collapsed[Problem Title]': 1 cell(s) changed",
+    "Normalisation 'repeated_spaces_collapsed[Resolution 1]': 3 cell(s) changed",
+    "Normalisation 'product_name_standardised': 3 cell(s) changed",
+    "Normalisation 'leading_trailing_space_stripped[Ticket ID]': 4 cell(s) changed",
+    "Normalisation 'repeated_spaces_collapsed[Resolution 4]': 1 cell(s) changed",
+    "Leakage check passed for all 9 tickets (hard assertions 1-5)",
+    "Soft finding: the primary T-code is named in the free-text input for 5/9 tickets (natural ticket wording, e.g. 'posting in MIGO'). Not masked; evaluate.py reports T-code scores with and without these mentions.",
+    "MM-009: only ticket with priority='Medium' -> forced into train",
+    "Wrote train.jsonl: 6 tickets -> ['MM-009', 'MM-008', 'MM-003', 'MM-006', 'MM-001', 'MM-002']",
+    "Wrote val.jsonl: 1 tickets -> ['MM-007']",
+    "Wrote test.jsonl: 2 tickets -> ['MM-004', 'MM-005']"
+  ],
+  "split": {
+    "train": [
+      "MM-009",
+      "MM-008",
+      "MM-003",
+      "MM-006",
+      "MM-001",
+      "MM-002"
+    ],
+    "val": [
+      "MM-007"
+    ],
+    "test": [
+      "MM-004",
+      "MM-005"
+    ]
+  },
+  "label_distribution": {
+    "sap_module": {
+      "MM": 9
+    },
+    "issue_level": {
+      "L1": 9
+    },
+    "priority": {
+      "High": 8,
+      "Medium": 1
+    }
+  },
+  "label_distribution_by_split": {
+    "train": {
+      "sap_module": {
+        "MM": 6
+      },
+      "issue_level": {
+        "L1": 6
+      },
+      "priority": {
+        "Medium": 1,
+        "High": 5
+      }
+    },
+    "val": {
+      "sap_module": {
+        "MM": 1
+      },
+      "issue_level": {
+        "L1": 1
+      },
+      "priority": {
+        "High": 1
+      }
+    },
+    "test": {
+      "sap_module": {
+        "MM": 2
+      },
+      "issue_level": {
+        "L1": 2
+      },
+      "priority": {
+        "High": 2
+      }
+    }
+  },
+  "parsing_summary": [
+    {
+      "ticket_id": "MM-001",
+      "root_causes": 2,
+      "resolution_procedures": 4,
+      "steps_per_procedure": [
+        6,
+        7,
+        6,
+        6
+      ],
+      "verification_steps": 2,
+      "escalation_conditions": 6,
+      "escalate_to": "L2 Support",
+      "related_tcodes": 6,
+      "target_json_chars": 2706,
+      "prompt_chars": 1470
+    },
+    {
+      "ticket_id": "MM-002",
+      "root_causes": 1,
+      "resolution_procedures": 4,
+      "steps_per_procedure": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "verification_steps": 4,
+      "escalation_conditions": 5,
+      "escalate_to": "L2 IS",
+      "related_tcodes": 8,
+      "target_json_chars": 2276,
+      "prompt_chars": 1747
+    },
+    {
+      "ticket_id": "MM-003",
+      "root_causes": 1,
+      "resolution_procedures": 5,
+      "steps_per_procedure": [
+        4,
+        6,
+        5,
+        5,
+        5
+      ],
+      "verification_steps": 5,
+      "escalation_conditions": 6,
+      "escalate_to": null,
+      "related_tcodes": 4,
+      "target_json_chars": 2225,
+      "prompt_chars": 1798
+    },
+    {
+      "ticket_id": "MM-004",
+      "root_causes": 6,
+      "resolution_procedures": 5,
+      "steps_per_procedure": [
+        6,
+        7,
+        6,
+        6,
+        5
+      ],
+      "verification_steps": 3,
+      "escalation_conditions": 5,
+      "escalate_to": null,
+      "related_tcodes": 10,
+      "target_json_chars": 4125,
+      "prompt_chars": 1589
+    },
+    {
+      "ticket_id": "MM-005",
+      "root_causes": 7,
+      "resolution_procedures": 5,
+      "steps_per_procedure": [
+        6,
+        6,
+        7,
+        6,
+        7
+      ],
+      "verification_steps": 3,
+      "escalation_conditions": 8,
+      "escalate_to": "L2 Support",
+      "related_tcodes": 12,
+      "target_json_chars": 5140,
+      "prompt_chars": 2009
+    },
+    {
+      "ticket_id": "MM-006",
+      "root_causes": 7,
+      "resolution_procedures": 5,
+      "steps_per_procedure": [
+        7,
+        7,
+        7,
+        6,
+        6
+      ],
+      "verification_steps": 4,
+      "escalation_conditions": 8,
+      "escalate_to": "L2/Finance Controller",
+      "related_tcodes": 11,
+      "target_json_chars": 4883,
+      "prompt_chars": 2303
+    },
+    {
+      "ticket_id": "MM-007",
+      "root_causes": 5,
+      "resolution_procedures": 5,
+      "steps_per_procedure": [
+        7,
+        7,
+        6,
+        7,
+        6
+      ],
+      "verification_steps": 4,
+      "escalation_conditions": 6,
+      "escalate_to": "L2/Master Data Team",
+      "related_tcodes": 10,
+      "target_json_chars": 4246,
+      "prompt_chars": 2157
+    },
+    {
+      "ticket_id": "MM-008",
+      "root_causes": 8,
+      "resolution_procedures": 5,
+      "steps_per_procedure": [
+        7,
+        6,
+        6,
+        2,
+        6
+      ],
+      "verification_steps": 4,
+      "escalation_conditions": 7,
+      "escalate_to": "L2",
+      "related_tcodes": 9,
+      "target_json_chars": 4233,
+      "prompt_chars": 2017
+    },
+    {
+      "ticket_id": "MM-009",
+      "root_causes": 6,
+      "resolution_procedures": 5,
+      "steps_per_procedure": [
+        6,
+        7,
+        6,
+        6,
+        6
+      ],
+      "verification_steps": 4,
+      "escalation_conditions": 6,
+      "escalate_to": "L2/Basis/Configuration Team",
+      "related_tcodes": 10,
+      "target_json_chars": 4464,
+      "prompt_chars": 2085
+    }
+  ],
+  "leakage_check": {
+    "status": "passed",
+    "hard_checks": [
+      "input and target column sets are disjoint",
+      "no target label ('Root Cause:', 'Priority:', ...) in any prompt",
+      "no target text item >= 20 chars appears verbatim in the user prompt",
+      "<= 50% of each target field's 6-word n-grams occur in the user prompt",
+      "prompt template keys == schema keys; no ticket data in system prompt"
+    ],
+    "soft_findings_tcodes_in_free_text": [
+      {
+        "ticket_id": "MM-001",
+        "max_ngram_overlap": 0.0,
+        "max_ngram_overlap_field": null,
+        "tcodes_mentioned_in_input": [
+          "BP"
+        ],
+        "primary_tcode_mentioned_in_input": false
+      },
+      {
+        "ticket_id": "MM-002",
+        "max_ngram_overlap": 0.0,
+        "max_ngram_overlap_field": null,
+        "tcodes_mentioned_in_input": [
+          "BP",
+          "ME21N"
+        ],
+        "primary_tcode_mentioned_in_input": true
+      },
+      {
+        "ticket_id": "MM-003",
+        "max_ngram_overlap": 0.0,
+        "max_ngram_overlap_field": null,
+        "tcodes_mentioned_in_input": [
+          "ME21N",
+          "ME51N"
+        ],
+        "primary_tcode_mentioned_in_input": true
+      },
+      {
+        "ticket_id": "MM-004",
+        "max_ngram_overlap": 0.0,
+        "max_ngram_overlap_field": null,
+        "tcodes_mentioned_in_input": [],
+        "primary_tcode_mentioned_in_input": false
+      },
+      {
+        "ticket_id": "MM-005",
+        "max_ngram_overlap": 0.0,
+        "max_ngram_overlap_field": null,
+        "tcodes_mentioned_in_input": [
+          "MB1A",
+          "MIGO"
+        ],
+        "primary_tcode_mentioned_in_input": true
+      },
+      {
+        "ticket_id": "MM-006",
+        "max_ngram_overlap": 0.016,
+        "max_ngram_overlap_field": "verification_steps",
+        "tcodes_mentioned_in_input": [],
+        "primary_tcode_mentioned_in_input": false
+      },
+      {
+        "ticket_id": "MM-007",
+        "max_ngram_overlap": 0.0,
+        "max_ngram_overlap_field": null,
+        "tcodes_mentioned_in_input": [],
+        "primary_tcode_mentioned_in_input": false
+      },
+      {
+        "ticket_id": "MM-008",
+        "max_ngram_overlap": 0.0,
+        "max_ngram_overlap_field": null,
+        "tcodes_mentioned_in_input": [
+          "MIGO"
+        ],
+        "primary_tcode_mentioned_in_input": true
+      },
+      {
+        "ticket_id": "MM-009",
+        "max_ngram_overlap": 0.013,
+        "max_ngram_overlap_field": "probable_root_causes",
+        "tcodes_mentioned_in_input": [
+          "MIGO",
+          "SPRO"
+        ],
+        "primary_tcode_mentioned_in_input": true
+      }
+    ]
+  }
+}

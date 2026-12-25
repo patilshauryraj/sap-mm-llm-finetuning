@@ -1,0 +1,72 @@
+# Single source of truth for paths, seed, model and training settings.
+# prepare_data.py, evaluate.py, demo.py and the Colab notebook all read this file.
+
+seed: 42
+
+paths:
+  raw_excel: data/raw/SAP tickets sample dataset.xlsx
+  processed_dir: data/processed
+  adapter_dir: adapter
+  outputs_dir: outputs
+  results_json: outputs/base_vs_finetuned_results.json
+
+data:
+  sheet_name: MM
+  # 9 tickets -> 6 train / 1 val / 2 test. A label that occurs only once in the
+  # sheet (here: the single "Medium" priority) is forced into train so the
+  # model can at least see it once. The consequence is documented in EVALUATION.md.
+  split:
+    n_val: 1
+    n_test: 2
+    force_rare_labels_to_train: true
+  leakage:
+    ngram_size: 6            # word n-gram size for the overlap check
+    max_ngram_overlap: 0.5   # hard fail if more of a target's n-grams appear in the input
+
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+
+quantization:            # QLoRA: 4-bit NF4 base weights
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: float16   # T4 has no bf16 support
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+training:
+  num_train_epochs: 8
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 2     # effective batch size 2 -> 3 optimiser steps/epoch
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  fp16: true                          # T4: fp16, not bf16
+  bf16: false
+  gradient_checkpointing: true
+  optim: paged_adamw_8bit
+  logging_steps: 1
+  eval_strategy: epoch
+  save_strategy: "no"                 # we save the final adapter explicitly
+  max_length: null                    # null -> notebook picks the longest example, rounded up to 256
+
+generation:                           # identical for base and fine-tuned model
+  do_sample: false                    # greedy, so runs are reproducible
+  repetition_penalty: 1.0             # Qwen's default is 1.05, which punishes the repetitive JSON structure
+  max_new_tokens: 1800
+  batch_size: 2
+
+evaluation:
+  train_check_n: 3                    # also run both models on N training tickets (memorisation check)
+  item_match_threshold: 0.35          # ROUGE-L F1 needed to count a gold item as "covered"
+  verdict:
+    correct_min_score: 0.60           # + all three classification fields right
+    incorrect_max_score: 0.30         # or unparseable JSON
